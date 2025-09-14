@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  fastapi:
+    build:
+      context: ./fastapi_folder
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: always
+
+  streamlit:
+    build:
+      context: .
+    ports:
+      - "8501:8501"
+    environment:
+      - FASTAPI_API_URL=http://fastapi:8000/query
+    depends_on:
+      - fastapi
+    restart: always
